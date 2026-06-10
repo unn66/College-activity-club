@@ -1,3 +1,5 @@
+Developed as a collaborative college project with team members. This repository contains my copy of the project.
+
 # 🎓 College Club Portal
 
 A complete college club management portal converted from PHP to pure **HTML + Vanilla JavaScript** with **EmailJS** for email OTP verification and **localStorage** for data storage (mirrors a MySQL schema).
