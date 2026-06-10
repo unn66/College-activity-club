@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photography Club</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  font-family:'Segoe UI', sans-serif;
+  background:#f1f5f9;
+}
+
+/* HEADER */
+.header{
+  background:linear-gradient(135deg,#0f172a,#1e3a8a);
+  color:white;
+  padding:15px 25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.btn-back{
+  background:#ef4444;
+  color:white;
+  border:none;
+  padding:8px 14px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+/* CONTAINER */
+.container{
+  max-width:900px;
+  margin:30px auto;
+  padding:20px;
+  background:white;
+  border-radius:16px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.08);
+  border-left:6px solid #0ea5e9;
+}
+
+/* TOP SECTION */
+.top{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  margin-bottom:20px;
+}
+
+.top img{
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  border:3px solid #0ea5e9;
+  object-fit:cover;
+}
+
+.top h1{
+  margin:0;
+  color:#0f172a;
+}
+
+/* BADGE */
+.badge{
+  display:inline-block;
+  margin-top:5px;
+  padding:4px 10px;
+  border-radius:20px;
+  font-size:12px;
+  background:#e0f2fe;
+  color:#075985;
+}
+
+/* CONTENT */
+.content p,
+.content li{
+  color:#334155;
+  line-height:1.6;
+}
+
+.content h3{
+  color:#0f172a;
+  margin-top:18px;
+  margin-bottom:6px;
+}
+
+ul{
+  padding-left:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="app"></div>
+
+<script>
+
+const user = JSON.parse(sessionStorage.getItem("user"));
+if(!user) window.location="login.html";
+
+/* DATA */
+const club = {
+  name:"Photography Club",
+  desc:"Capturing Moments, Creativity, Editing & Visual Storytelling",
+  img:"https://cdn-icons-png.flaticon.com/512/1042/1042390.png"
+};
+
+/* RENDER */
+document.getElementById("app").innerHTML = `
+
+<div class="header">
+  <div>📸 Photography Club</div>
+  <button class="btn-back" onclick="goBack()">← Back</button>
+</div>
+
+<div class="container">
+
+  <!-- TOP -->
+  <div class="top">
+    <img src="${club.img}">
+    <div>
+      <h1>${club.name}</h1>
+      <div class="badge">Creative Club</div>
+      <p>${club.desc}</p>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <h3>About</h3>
+    <p>
+      Photography Club helps students explore photography as an art form and develop skills in capturing, editing, and visual storytelling.
+    </p>
+
+    <h3>Coordinator</h3>
+    <p>
+      Prof. Rakesh Nair – Department of Visual Arts
+    </p>
+
+    <h3>Activities</h3>
+    <ul>
+      <li>Campus Photo Walks</li>
+      <li>Photography Workshops</li>
+      <li>Editing & Lightroom Sessions</li>
+      <li>Photo Exhibitions</li>
+    </ul>
+
+    <h3>Skills Developed</h3>
+    <ul>
+      <li>Photography Techniques</li>
+      <li>Photo Editing Skills</li>
+      <li>Creativity & Composition</li>
+      <li>Visual Storytelling</li>
+    </ul>
+
+  </div>
+
+</div>
+
+`;
+
+/* BACK */
+function goBack(){
+  window.location="clubs.html";
+}
+
+</script>
+
+</body>
+</html>

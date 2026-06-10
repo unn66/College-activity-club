@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events – College Club Portal</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  font-family:'Segoe UI', sans-serif;
+  background:#f8fafc;
+}
+
+.header{
+  background:#0f172a;
+  color:white;
+  padding:15px 25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logout-btn{
+  background:#ef4444;
+  border:none;
+  color:white;
+  padding:8px 14px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+.container{display:flex;}
+
+.sidebar{
+  width:240px;
+  background:#0f172a;
+  min-height:100vh;
+  padding:20px;
+}
+
+.sidebar a{
+  display:flex;
+  gap:10px;
+  color:#cbd5f5;
+  padding:12px;
+  margin-bottom:10px;
+  text-decoration:none;
+  border-radius:8px;
+}
+
+.sidebar a:hover{background:#1e293b;color:white;}
+.sidebar a.active{background:#3b82f6;color:white;}
+
+.main{flex:1;padding:30px;}
+
+.events-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+.event-card{
+  background:white;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 6px 18px rgba(0,0,0,0.08);
+}
+
+.event-card img{
+  width:100%;
+  height:140px;
+  object-fit:cover;
+}
+
+.event-body{
+  padding:15px;
+}
+
+.btn{
+  margin-top:10px;
+  padding:10px;
+  width:100%;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  background:#22c55e;
+  color:white;
+}
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.5);
+  justify-content:center;
+  align-items:center;
+}
+
+.box{
+  background:white;
+  padding:20px;
+  border-radius:12px;
+  width:320px;
+}
+
+.box input, .box select{
+  width:100%;
+  padding:10px;
+  margin-top:10px;
+  border:1px solid #ddd;
+  border-radius:6px;
+}
+
+.primary{
+  background:#3b82f6;
+  color:white;
+  width:100%;
+  margin-top:12px;
+  padding:10px;
+  border:none;
+  border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="app"></div>
+
+<div class="modal" id="modal">
+  <div class="box">
+
+    <h3>Event Registration</h3>
+
+    <input id="name" placeholder="Full Name">
+    <input id="usn" placeholder="USN">
+    <input id="branch" placeholder="Branch">
+
+    <select id="sem">
+      <option value="">Select Semester</option>
+      <option>1</option><option>2</option><option>3</option>
+      <option>4</option><option>5</option><option>6</option>
+      <option>7</option><option>8</option>
+    </select>
+
+    <button class="primary" onclick="submitRegister()">Submit</button>
+
+  </div>
+</div>
+
+<script>
+
+const user = JSON.parse(sessionStorage.getItem("user"));
+if(!user) window.location="login.html";
+
+const events = [
+  {id:1,title:"Hackathon",desc:"Coding challenge",img:"https://images.unsplash.com/photo-1555066931-4365d14bab8c"},
+  {id:2,title:"Tech Talk",desc:"AI session",img:"https://images.unsplash.com/photo-1550751827-4bd374c3f58b"},
+  {id:3,title:"Music Night",desc:"Live performances",img:"https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4"},
+  {id:4,title:"Dance Battle",desc:"Stage competition",img:"https://images.unsplash.com/photo-1504609813442-a8924e83f76e"},
+  {id:5,title:"Drama Fest",desc:"Theatre show",img:"https://images.unsplash.com/photo-1524985069026-dd778a71c7b4"},
+  {id:6,title:"Sports Meet",desc:"Games & tournaments",img:"https://images.unsplash.com/photo-1521412644187-c49fa049e84d"},
+  {id:7,title:"Debate",desc:"Literary event",img:"https://images.unsplash.com/photo-1456324504439-367cee3b3c32"},
+  {id:8,title:"Photo Walk",desc:"Photography event",img:"https://images.unsplash.com/photo-1452587925148-ce544e77e70d?auto=format&fit=crop&w=800&q=80"}
+];
+
+let currentEvent = null;
+
+document.getElementById("app").innerHTML = `
+<div class="header">
+  <div>🎓 College Club Portal</div>
+  <button class="logout-btn" onclick="logout()">Logout</button>
+</div>
+
+<div class="container">
+
+<div class="sidebar">
+  <a href="dashboard.html"><i class="fa fa-home"></i> Dashboard</a>
+  <a href="clubs.html"><i class="fa fa-users"></i> Clubs</a>
+  <a href="members.html"><i class="fa fa-user"></i> Members</a>
+  <a href="events.html" class="active"><i class="fa fa-calendar"></i> Events</a>
+  <a href="registered.html"><i class="fa fa-list"></i> My Registrations</a>
+   <a href="announcements.html"><i class="fa fa-bullhorn"></i> Announcements</a>
+</div>
+
+<div class="main">
+
+<h2>📅 Events</h2>
+
+<div class="events-grid">
+${events.map(e=>`
+  <div class="event-card">
+    <img src="${e.img}">
+    <div class="event-body">
+      <h3>${e.title}</h3>
+      <p>${e.desc}</p>
+      <button class="btn" onclick="register(${e.id})">Register</button>
+    </div>
+  </div>
+`).join("")}
+</div>
+
+</div>
+</div>
+`;
+
+function register(id){
+  currentEvent = id;
+  document.getElementById("modal").style.display="flex";
+}
+
+function submitRegister(){
+
+  const name = document.getElementById("name").value;
+  const usn = document.getElementById("usn").value;
+  const branch = document.getElementById("branch").value;
+  const sem = document.getElementById("sem").value;
+
+  if(!name || !usn || !branch || !sem){
+    alert("Fill all fields");
+    return;
+  }
+
+  let regs = JSON.parse(localStorage.getItem("regs")) || [];
+
+  const eventObj = events.find(e => e.id === currentEvent);
+
+  regs.push({
+    event_id: currentEvent,
+    event_name: eventObj.title,
+    event_img: eventObj.img,
+
+    name,
+    usn,
+    branch,
+    sem,
+
+    user: user.username,
+    regDate: new Date().toLocaleDateString()
+  });
+
+  localStorage.setItem("regs", JSON.stringify(regs));
+
+  document.getElementById("modal").style.display="none";
+
+  window.location="registered.html";
+}
+
+function logout(){
+  sessionStorage.removeItem("user");
+  window.location="login.html";
+}
+
+</script>
+
+</body>
+</html>

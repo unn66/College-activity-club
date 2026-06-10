@@ -1,0 +1,221 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Club Coordinators – Club Portal</title>
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<style>
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:'Segoe UI', sans-serif;
+  background:#f1f5f9;
+}
+
+/* HEADER */
+.header{
+  background:linear-gradient(135deg,#0f172a,#1e3a8a);
+  color:white;
+  padding:15px 25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logout-btn{
+  background:#ef4444;
+  border:none;
+  color:white;
+  padding:8px 14px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+/* LAYOUT */
+.container{
+  display:flex;
+}
+
+/* SIDEBAR */
+.sidebar{
+  width:240px;
+  background:#0f172a;
+  min-height:100vh;
+  padding:20px 15px;
+}
+
+.sidebar a{
+  display:flex;
+  gap:10px;
+  color:#cbd5f5;
+  padding:12px;
+  margin-bottom:10px;
+  text-decoration:none;
+  border-radius:8px;
+}
+
+.sidebar a:hover{background:#1e293b;color:white;}
+.sidebar a.active{background:#3b82f6;color:white;}
+
+/* MAIN */
+.main{
+  flex:1;
+  padding:30px;
+}
+
+h1{
+  margin-top:0;
+  color:#0f172a;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
+}
+
+/* CARD */
+.card{
+  background:white;
+  border-radius:14px;
+  padding:18px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.08);
+  transition:0.25s;
+  border-left:5px solid #3b82f6;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+/* AVATAR */
+.avatar{
+  width:55px;
+  height:55px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#6366f1,#3b82f6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-weight:bold;
+  font-size:20px;
+  margin-bottom:10px;
+}
+
+/* TEXT */
+.card h3{
+  margin:5px 0;
+}
+
+.card p{
+  margin:3px 0;
+  color:#64748b;
+  font-size:13px;
+}
+
+.card a{
+  color:#2563eb;
+  text-decoration:none;
+}
+
+.card a:hover{
+  text-decoration:underline;
+}
+
+/* TAG */
+.tag{
+  display:inline-block;
+  margin-top:8px;
+  padding:4px 10px;
+  background:#e0e7ff;
+  color:#3730a3;
+  border-radius:20px;
+  font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="app"></div>
+
+<script>
+
+/* AUTH CHECK */
+const user = JSON.parse(sessionStorage.getItem("user"));
+if(!user){
+  window.location.href = "login.html";
+}
+
+/* COORDINATORS DATA */
+const coordinators = [
+  { name:"Aarav Sharma", club:"Coding Club", email:"aarav@college.edu", phone:"9876543210", usn:"NNM23CS111" },
+  { name:"Diya Patel", club:"Tech Club", email:"diya@college.edu", phone:"9876543211", usn:"NNM23BT101" }, 
+  { name:"Rohan Kumar", club:"Music Club", email:"rohan@college.edu", phone:"9876543212", usn:"NNM24IS560" },
+  { name:"Sneha Iyer", club:"Drama Club", email:"sneha@college.edu", phone:"9876543213", usn:"NNM23ECE320" },
+  { name:"Vikram Singh", club:"Sports Club", email:"vikram@college.edu", phone:"9876543214", usn:"NNM23AM002" }, 
+  { name:"Ananya Rao", club:"Literary Club", email:"ananya@college.edu", phone:"9876543215", usn:"NNM23AD119" }, 
+  { name:"Meera Nair", club:"Dance Club", email:"meera@college.edu", phone:"9876543216", usn:"NNM24CB222" }, 
+  { name:"Karthik Rao", club:"Photography Club", email:"karthik@college.edu", phone:"9876543217", usn:"NNM24CC017" }
+];
+
+/* UI */
+document.getElementById("app").innerHTML = `
+
+<div class="header">
+  <div>🎓 Club Portal</div>
+  <button class="logout-btn" onclick="logout()">Logout</button>
+</div>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <a href="dashboard.html"><i class="fa fa-home"></i> Dashboard</a>
+    <a href="clubs.html"><i class="fa fa-users"></i> Clubs</a>
+    <a href="members.html" class="active"><i class="fa fa-user"></i> Members</a>
+    <a href="events.html"><i class="fa fa-calendar"></i> Events</a>
+    <a href="registered.html"><i class="fa fa-list"></i> My Registrations</a>
+    <a href="announcements.html"><i class="fa fa-bullhorn"></i> Announcements</a>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <h1>Club Coordinators</h1>
+
+    <div class="grid">
+      ${coordinators.map(c=>`
+        <div class="card">
+          <div class="avatar">${c.name.charAt(0)}</div>
+          <h3>${c.name}</h3>
+          <p><b>USN:</b> ${c.usn}</p>
+          <p><b>Club:</b> ${c.club}</p>
+          <p><b>Email:</b> <a href="mailto:${c.email}">${c.email}</a></p>
+          <p><b>Phone:</b> <a href="tel:${c.phone}">${c.phone}</a></p>
+          <span class="tag">Student Coordinator</span>
+        </div>
+      `).join("")}
+    </div>
+
+  </div>
+</div>
+
+`;
+
+function logout(){
+  sessionStorage.removeItem("user");
+  window.location.href = "login.html";
+}
+
+</script>
+
+</body>
+</html>
+```

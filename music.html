@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Music Club</title>
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  font-family:'Segoe UI', sans-serif;
+  background:#f1f5f9;
+}
+
+/* HEADER */
+.header{
+  background:linear-gradient(135deg,#0f172a,#1e3a8a);
+  color:white;
+  padding:15px 25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.btn-back{
+  background:#ef4444;
+  color:white;
+  border:none;
+  padding:8px 14px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+/* CONTAINER */
+.container{
+  max-width:900px;
+  margin:30px auto;
+  padding:20px;
+  background:white;
+  border-radius:16px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.08);
+  border-left:6px solid #22c55e;
+}
+
+/* TOP */
+.top{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  margin-bottom:20px;
+}
+
+.top img{
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  border:3px solid #22c55e;
+}
+
+.top h1{
+  margin:0;
+  color:#0f172a;
+}
+
+.badge{
+  display:inline-block;
+  margin-top:5px;
+  padding:4px 10px;
+  border-radius:20px;
+  font-size:12px;
+  background:#dcfce7;
+  color:#166534;
+}
+
+/* CONTENT */
+.content h3{
+  margin-top:18px;
+  color:#0f172a;
+}
+
+.content p, .content li{
+  color:#334155;
+  line-height:1.6;
+}
+
+ul{
+  padding-left:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="app"></div>
+
+<script>
+
+const club = {
+  name:"Music Club",
+  desc:"Singing, Instruments, Band Performances & Cultural Shows",
+  img:"https://cdn-icons-png.flaticon.com/512/727/727245.png"
+};
+
+document.getElementById("app").innerHTML = `
+
+<div class="header">
+  <div>🎵 Music Club</div>
+  <button class="btn-back" onclick="back()">← Back</button>
+</div>
+
+<div class="container">
+
+  <!-- TOP -->
+  <div class="top">
+    <img src="${club.img}">
+    <div>
+      <h1>${club.name}</h1>
+      <div class="badge">Cultural Club</div>
+      <p>${club.desc}</p>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <h3>About</h3>
+    <p>
+      Music Club provides a platform for students to explore their musical talent,
+      improve performance skills, and participate in cultural and stage events.
+    </p>
+
+    <h3>Coordinator</h3>
+    <p>Prof. Ananya Sharma</p>
+
+    <h3>Activities</h3>
+    <ul>
+      <li>Solo Singing Competitions</li>
+      <li>Instrument Practice Sessions</li>
+      <li>Band Performances</li>
+      <li>Stage Cultural Events</li>
+    </ul>
+
+    <h3>Skills Developed</h3>
+    <ul>
+      <li>Vocal Training</li>
+      <li>Stage Confidence</li>
+      <li>Rhythm & Coordination</li>
+      <li>Team Performance Skills</li>
+    </ul>
+
+  </div>
+
+</div>
+
+`;
+
+function back(){
+  window.location="clubs.html";
+}
+
+</script>
+
+</body>
+</html>

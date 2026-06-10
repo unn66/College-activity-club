@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Club Detail – College Club Portal</title>
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<!-- KEEP YOUR CSS (UNCHANGED) -->
+<style>
+/* (your full CSS stays same — no change needed) */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+.dash-body { display: flex; }
+.dash-main { flex: 1; padding: 25px; }
+
+.dash-welcome {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.det-panel {
+  background: #1e293b;
+  padding: 18px;
+  border-radius: 12px;
+}
+
+.det-full {
+  grid-column: 1 / -1;
+}
+
+.dp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  border-bottom: 2px solid;
+  padding-bottom: 6px;
+}
+
+.det-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  background: #273449;
+}
+
+.ev-date-box {
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: white;
+  min-width: 65px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.ann-row {
+  background: #1e293b;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  border-left: 4px solid #38bdf8;
+}
+</style>
+</head>
+
+<body>
+
+<div id="app"></div>
+
+<script src="app.js"></script>
+
+<script>
+
+// ================= FIXED AUTH =================
+const user = requireAuth();
+if (!user) return;
+
+// ================= GET CLUB ID =================
+const id = parseInt(new URLSearchParams(window.location.search).get("id"));
+
+const clubs = DB.getClubs();
+const club = clubs.find(c => c.id === id);
+
+// ================= VALIDATION =================
+if (!club) {
+  window.location.href = "clubs.html";
+}
+
+// ================= DATA =================
+const members = DB.getMembers().filter(m => m.club_id === id);
+const events = DB.getEvents().filter(e => e.club_id === id);
+const anns = DB.getAnnouncements().filter(a => a.club_id === id).reverse();
+
+// ================= RENDER =================
+document.getElementById("app").innerHTML = `
+
+<div class="dash-body">
+
+  <main class="dash-main">
+
+    <div class="dash-welcome" style="border-left:4px solid ${club.color}">
+      <div>
+
+        <a href="clubs.html" style="color:#38bdf8;text-decoration:none;">
+          <i class="fa fa-arrow-left"></i> Back
+        </a>
+
+        <h1>
+          <i class="fa ${club.icon}"></i>
+          ${club.name}
+        </h1>
+
+        <p>${club.description}</p>
+      </div>
+
+      <span>${new Date().toLocaleDateString()}</span>
+    </div>
+
+    <div class="detail-grid">
+
+      <!-- MEMBERS -->
+      <div class="det-panel">
+        <div class="dp-header" style="border-color:${club.color}">
+          <h3>Members</h3>
+        </div>
+
+        ${
+          members.length === 0
+          ? "<p>No members</p>"
+          : members.map(m => `
+            <div class="det-row">
+              <div style="background:${club.color};padding:10px;border-radius:50%;color:white;">
+                ${m.name[0]}
+              </div>
+              <div>
+                <strong>${m.name}</strong><br>
+                <small>${m.role}</small>
+              </div>
+            </div>
+          `).join("")
+        }
+      </div>
+
+      <!-- EVENTS -->
+      <div class="det-panel">
+        <div class="dp-header" style="border-color:${club.color}">
+          <h3>Events</h3>
+        </div>
+
+        ${
+          events.length === 0
+          ? "<p>No events</p>"
+          : events.map(e => `
+            <div class="det-row">
+              <div class="ev-date-box" style="background:${club.color}">
+                ${e.event_date}
+              </div>
+              <div>
+                <strong>${e.title}</strong><br>
+                <small>${e.location || "TBA"}</small>
+              </div>
+            </div>
+          `).join("")
+        }
+      </div>
+
+      <!-- ANNOUNCEMENTS -->
+      <div class="det-panel det-full">
+        <div class="dp-header" style="border-color:${club.color}">
+          <h3>Announcements</h3>
+        </div>
+
+        ${
+          anns.length === 0
+          ? "<p>No announcements</p>"
+          : anns.map(a => `
+            <div class="ann-row">
+              <strong>${a.title}</strong>
+              <p>${a.content}</p>
+              <small>${a.created_at || ""}</small>
+            </div>
+          `).join("")
+        }
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+`;
+
+</script>
+
+</body>
+</html>

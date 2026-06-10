@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>College Clubs – Your Campus Club Portal</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="landing-body">
+
+<nav class="landing-nav">
+  <div class="nav-logo">COLLEGE <b>CLUBS</b></div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#clubs">Clubs</a>
+    <a href="#about">About</a>
+    <a href="login.html" class="btn-nav-login">Login / Sign up</a>
+  </div>
+</nav>
+
+<section class="hero-section">
+  <div class="hero-left">
+    <span class="hero-tag">College Club Management Portal</span>
+    <h1>Discover, Join &amp; <span class="accent">Manage</span> Your College Clubs</h1>
+    <p>One platform for students, club leads and administrators to manage clubs, plan events, track members and stay connected.</p>
+    <div class="hero-btns">
+      <a href="signup.html" class="btn-hero-primary">Get Started Free</a>
+      <a href="login.html" class="btn-hero-secondary">Login</a>
+    </div>
+  </div>
+  <div class="hero-stats" id="heroStats"></div>
+</section>
+
+<section class="features-section" id="features">
+  <p class="sec-label">What we offer</p>
+  <h2 class="sec-title">Everything your club needs</h2>
+  <div class="feat-grid">
+    <div class="feat-card">
+      <div class="feat-icon feat-blue"><i class="fa fa-users"></i></div>
+      <h3>Club Management</h3>
+      <p>Create and manage multiple clubs, assign roles, track memberships and monitor activity from one dashboard.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon feat-green"><i class="fa fa-calendar"></i></div>
+      <h3>Event Planning</h3>
+      <p>Schedule events, manage RSVPs, send reminders and track attendance — all in one place.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon feat-amber"><i class="fa fa-bullhorn"></i></div>
+      <h3>Announcements</h3>
+      <p>Post announcements visible to all club members instantly. Keep everyone in the loop.</p>
+    </div>
+  </div>
+</section>
+
+<section class="clubs-section" id="clubs">
+  <p class="sec-label">Explore</p>
+  <h2 class="sec-title">Our clubs</h2>
+  <div class="clubs-strip" id="clubsStrip"></div>
+</section>
+
+<section class="cta-section">
+  <h2>Ready to get started?</h2>
+  <p>Join your college club community today. It's free.</p>
+  <a href="signup.html" class="btn-hero-primary">Create an Account</a>
+</section>
+
+<footer class="landing-footer" id="about">
+  <p>&copy; <span id="yr"></span> College Club Portal. All rights reserved.</p>
+  <a href="login.html">Admin Login</a>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  // Hero Stats
+  const clubs   = DB.getClubs();
+  const members = DB.getMembers();
+  const events  = DB.getEvents().filter(e => e.event_date >= todayISO());
+  const stats = [
+    ["fa-users",    clubs.length,   "Active Clubs"],
+    ["fa-user",     members.length, "Members"],
+    ["fa-calendar", events.length,  "Events This Month"],
+    ["fa-trophy",   8,              "Awards Won"],
+  ];
+  document.getElementById("heroStats").innerHTML = stats.map(([icon, num, label]) => `
+    <div class="hstat-card">
+      <i class="fa ${icon}"></i>
+      <h3>${num}</h3>
+      <p>${label}</p>
+    </div>`).join("");
+
+  // Clubs Strip
+  document.getElementById("clubsStrip").innerHTML = clubs.map(c => `
+    <a href="login.html" class="club-pill">
+      <span class="cp-dot" style="background:${c.color}"></span>
+      <span class="cp-name">${c.name}</span>
+      <span class="cp-count">${DB.getMembers().filter(m => m.club_id === c.id).length} members</span>
+    </a>`).join("");
+</script>
+</body>
+</html>

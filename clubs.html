@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clubs – Club Portal</title>
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<style>
+*{box-sizing:border-box;}
+body{margin:0;font-family:'Segoe UI', sans-serif;background:#f1f5f9;}
+
+/* HEADER */
+.header{
+  background:linear-gradient(135deg,#0f172a,#1e3a8a);
+  color:white;
+  padding:15px 25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logout-btn{
+  background:#ef4444;
+  border:none;
+  color:white;
+  padding:8px 14px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+/* LAYOUT */
+.container{display:flex;}
+
+/* SIDEBAR (SIMPLIFIED) */
+.sidebar{
+  width:240px;
+  background:#0f172a;
+  min-height:100vh;
+  padding:20px 15px;
+}
+
+.sidebar a{
+  display:flex;
+  gap:10px;
+  color:#cbd5f5;
+  padding:12px;
+  margin-bottom:10px;
+  text-decoration:none;
+  border-radius:8px;
+  transition:0.2s;
+}
+
+.sidebar a:hover{
+  background:#1e293b;
+  color:white;
+}
+
+.sidebar a.active{
+  background:#3b82f6;
+  color:white;
+}
+
+/* MAIN */
+.main{flex:1;padding:30px;}
+
+/* GRID */
+.clubs-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;
+}
+
+/* CARD */
+.club-card{
+  background:white;
+  border-radius:14px;
+  padding:18px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.08);
+  text-align:center;
+  transition:0.25s;
+}
+
+.club-card:hover{
+  transform:translateY(-6px);
+}
+
+/* IMAGE */
+.club-card img{
+  width:70px;
+  height:70px;
+  object-fit:cover;
+  border-radius:50%;
+  margin-bottom:10px;
+  border:3px solid #e2e8f0;
+}
+
+/* TEXT */
+.club-card h3{
+  margin:8px 0;
+  color:#0f172a;
+}
+
+.club-card p{
+  font-size:13px;
+  color:#475569;
+}
+
+/* VIEW BUTTON */
+.cc-btn{
+  display:inline-block;
+  margin-top:10px;
+  padding:8px 12px;
+  background:#6366f1;
+  color:white;
+  text-decoration:none;
+  border-radius:8px;
+  font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="app"></div>
+
+<script>
+
+const user = JSON.parse(sessionStorage.getItem("user"));
+if(!user){
+  window.location.href = "login.html";
+}
+
+/* CLUB DATA */
+const clubs = [
+  { name:"Coding Club", desc:"DSA, Web Dev & Hackathons", img:"https://cdn-icons-png.flaticon.com/512/2721/2721297.png" },
+  { name:"Tech Club", desc:"AI, ML & Innovation", img:"https://cdn-icons-png.flaticon.com/512/1055/1055687.png" },
+  { name:"Music Club", desc:"Singing & Instruments", img:"https://cdn-icons-png.flaticon.com/512/727/727245.png" },
+  { name:"Dance Club", desc:"Choreography & Stage Performance", img:"https://cdn-icons-png.flaticon.com/512/3659/3659898.png" },
+  { name:"Drama Club", desc:"Acting & Theatre Skills", img:"https://cdn-icons-png.flaticon.com/512/3659/3659898.png" },
+  { name:"Sports Club", desc:"Cricket, Football & Athletics", img:"https://cdn-icons-png.flaticon.com/512/857/857455.png" },
+  { name:"Literary Club", desc:"Writing, Debates & Communication", img:"https://cdn-icons-png.flaticon.com/512/3135/3135715.png" },
+  { name:"Photography Club", desc:"Capture & Editing Skills", img:"https://cdn-icons-png.flaticon.com/512/1042/1042390.png" }
+];
+
+/* ROUTER */
+function getClubPage(name){
+const routes = {
+  "Coding Club": "coding.html",
+  "Tech Club": "tech_club.html",
+  "Music Club": "music.html",
+  "Dance Club": "dance.html",
+
+  // ✅ ADD THIS LINE
+  "Drama Club": "drama.html",
+  "Sports Club":"sports.html",
+   "Literary Club":"literary.html",
+    "Photography Club":"photography.html",
+
+
+};
+  if(routes[name]){
+    return routes[name] + "?id=" + encodeURIComponent(name);
+  }
+
+  return "club_detail.html?id=" + encodeURIComponent(name);
+}
+
+/* RENDER */
+document.getElementById("app").innerHTML = `
+
+<div class="header">
+  <div>🎓 Club Portal</div>
+  <button class="logout-btn" onclick="logout()">Logout</button>
+</div>
+
+<div class="container">
+
+  <!-- SIDEBAR (ONLY MEMBERS) -->
+  <div class="sidebar">
+    <a href="dashboard.html"><i class="fa fa-home"></i> Dashboard</a>
+    <a href="clubs.html" class="active"><i class="fa fa-users"></i> Clubs</a>
+    <a href="members.html"><i class="fa fa-user"></i> Members</a>
+    <a href="events.html"><i class="fa fa-calendar"></i> Events</a>
+      <a href="registered.html"><i class="fa fa-list"></i> My Registrations</a>
+    <a href="announcements.html"><i class="fa fa-bullhorn"></i> Announcements</a>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <h1>Clubs</h1>
+
+    <div class="clubs-grid">
+      ${clubs.map(c=>`
+        <div class="club-card">
+          <img src="${c.img}">
+          <h3>${c.name}</h3>
+          <p>${c.desc}</p>
+
+          <a class="cc-btn" href="${getClubPage(c.name)}">
+            View
+          </a>
+        </div>
+      `).join("")}
+    </div>
+
+  </div>
+</div>
+
+`;
+
+function logout(){
+  sessionStorage.removeItem("user");
+  window.location.href = "login.html";
+}
+
+</script>
+
+</body>
+</html>

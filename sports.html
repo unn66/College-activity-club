@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sports Club</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  font-family:'Segoe UI', sans-serif;
+  background:#f1f5f9;
+}
+
+/* HEADER */
+.header{
+  background:linear-gradient(135deg,#0f172a,#1e3a8a);
+  color:white;
+  padding:15px 25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.btn-back{
+  background:#ef4444;
+  color:white;
+  border:none;
+  padding:8px 14px;
+  border-radius:8px;
+  cursor:pointer;
+}
+
+/* CONTAINER */
+.container{
+  max-width:900px;
+  margin:30px auto;
+  padding:20px;
+  background:white;
+  border-radius:16px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.08);
+  border-left:6px solid #22c55e;
+}
+
+/* TOP SECTION */
+.top{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  margin-bottom:20px;
+}
+
+.top img{
+  width:90px;
+  height:90px;
+  border-radius:50%;
+  border:3px solid #22c55e;
+  object-fit:cover;
+}
+
+.top h1{
+  margin:0;
+  color:#0f172a;
+}
+
+/* BADGE */
+.badge{
+  display:inline-block;
+  margin-top:5px;
+  padding:4px 10px;
+  border-radius:20px;
+  font-size:12px;
+  background:#dcfce7;
+  color:#166534;
+}
+
+/* CONTENT */
+.content p,
+.content li{
+  color:#334155;
+  line-height:1.6;
+}
+
+.content h3{
+  color:#0f172a;
+  margin-top:18px;
+  margin-bottom:6px;
+}
+
+ul{
+  padding-left:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="app"></div>
+
+<script>
+
+const user = JSON.parse(sessionStorage.getItem("user"));
+if(!user) window.location="login.html";
+
+/* DATA */
+const club = {
+  name:"Sports Club",
+  desc:"Cricket, Football, Athletics, Fitness & Team Sports",
+  img:"https://cdn-icons-png.flaticon.com/512/857/857455.png"
+};
+
+/* RENDER */
+document.getElementById("app").innerHTML = `
+
+<div class="header">
+  <div>🏆 Sports Club</div>
+  <button class="btn-back" onclick="goBack()">← Back</button>
+</div>
+
+<div class="container">
+
+  <!-- TOP -->
+  <div class="top">
+    <img src="${club.img}">
+    <div>
+      <h1>${club.name}</h1>
+      <div class="badge">Fitness Club</div>
+      <p>${club.desc}</p>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <h3>About</h3>
+    <p>
+      Sports Club promotes physical fitness, teamwork, discipline, and competitive spirit.
+      It encourages students to participate in intra-college and inter-college tournaments.
+    </p>
+
+    <h3>Coordinator</h3>
+    <p>
+      Prof. Mahesh Reddy – Physical Education Department
+    </p>
+
+    <h3>Activities</h3>
+    <ul>
+      <li>Cricket Matches</li>
+      <li>Football Tournaments</li>
+      <li>Athletics Meet</li>
+      <li>Annual Sports Day</li>
+      <li>Fitness Training Sessions</li>
+    </ul>
+
+    <h3>Skills Developed</h3>
+    <ul>
+      <li>Teamwork & Leadership</li>
+      <li>Physical Fitness</li>
+      <li>Discipline</li>
+      <li>Strategic Thinking</li>
+    </ul>
+
+  </div>
+
+</div>
+
+`;
+
+/* BACK */
+function goBack(){
+  window.location="clubs.html";
+}
+
+</script>
+
+</body>
+</html>

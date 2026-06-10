@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up – College Club Portal</title>
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-body">
+
+<div class="login-wrap">
+
+  <!-- LEFT PANEL -->
+  <div class="login-left">
+    <div class="ll-top">
+      <a href="index.html" class="ll-logo">COLLEGE <b>CLUBS</b></a>
+
+      <div class="ll-tagline">
+        <h2>Join the club portal</h2>
+        <p>Create your account to explore clubs, events, and connect with your college community.</p>
+      </div>
+
+      <div class="ll-stats">
+        <div class="ll-stat"><span class="ll-num">10+</span><span class="ll-lbl">Active clubs</span></div>
+        <div class="ll-stat"><span class="ll-num">200+</span><span class="ll-lbl">Members</span></div>
+        <div class="ll-stat"><span class="ll-num">25</span><span class="ll-lbl">Events / month</span></div>
+      </div>
+    </div>
+
+    <div class="ll-foot">&copy; <span id="yr"></span> College Club Portal</div>
+  </div>
+
+  <!-- RIGHT FORM -->
+  <div class="login-right">
+    <div class="lform-wrap">
+
+      <h2>Create Account</h2>
+      <p class="lform-sub">Enter your details</p>
+
+      <div id="alertRegister"></div>
+
+      <form id="signupForm">
+
+        <div class="form-group">
+          <label>Username</label>
+          <div class="input-icon-wrap">
+            <i class="fa fa-user input-icon"></i>
+            <input type="text" id="username" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <div class="input-icon-wrap">
+            <i class="fa fa-envelope input-icon"></i>
+            <input type="email" id="email" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Mobile</label>
+          <div class="input-icon-wrap">
+            <i class="fa fa-phone input-icon"></i>
+            <input type="text" id="mobile" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <div class="input-icon-wrap">
+            <i class="fa fa-lock input-icon"></i>
+            <input type="password" id="password" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Confirm Password</label>
+          <div class="input-icon-wrap">
+            <i class="fa fa-lock input-icon"></i>
+            <input type="password" id="confirm" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-login-submit">
+          Create Account <i class="fa fa-user-plus"></i>
+        </button>
+
+      </form>
+
+      <p class="lform-footer">
+        Already have account? <a href="login.html">Login</a>
+      </p>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- EMAILJS -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+<script>
+emailjs.init("6EI-_nw4O47XRURn_"); // your public key
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+function showMsg(msg, color="red"){
+  document.getElementById("alertRegister").innerHTML =
+    `<p style="color:${color};font-weight:600">${msg}</p>`;
+}
+
+document.getElementById("signupForm").addEventListener("submit", async (e)=>{
+  e.preventDefault();
+
+  const username = document.getElementById("username").value.trim();
+  const email    = document.getElementById("email").value.trim();
+  const mobile   = document.getElementById("mobile").value.trim();
+  const password = document.getElementById("password").value;
+  const confirm  = document.getElementById("confirm").value;
+
+  if(!username || !email || !mobile || !password || !confirm){
+    return showMsg("All fields required ❌");
+  }
+
+  if(password !== confirm){
+    return showMsg("Passwords do not match ❌");
+  }
+
+  try {
+
+    // ✅ EMAILJS SEND (FIXED)
+    await emailjs.send("College_Club", "Club_templete", {
+      to_name: username,
+      to_email: email,
+      mobile: mobile
+    });
+
+    // backend signup
+    const res = await fetch("http://localhost:3000/signup", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({
+        username,
+        email,
+        mobile,
+        password
+      })
+    });
+
+    const data = await res.json();
+
+    if(data.error){
+      return showMsg(data.error);
+    }
+
+    showMsg("Signup successful + Email sent ✅", "green");
+
+    setTimeout(()=>{
+      window.location.href = "login.html";
+    },1200);
+
+  } catch(err){
+    console.log(err);
+    showMsg("EmailJS or backend failed ❌");
+  }
+});
+</script>
+
+</body>
+</html>

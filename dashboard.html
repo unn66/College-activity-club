@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard – College Club Portal</title>
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  font-family:'Segoe UI', sans-serif;
+  background:#f1f5f9;
+}
+
+/* HEADER */
+.header{
+  background:#0f172a;
+  color:white;
+  padding:15px 25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+/* SIDEBAR */
+.sidebar{
+  width:240px;
+  background:#0f172a;
+  min-height:100vh;
+  padding:20px 15px;
+}
+
+.sidebar a{
+  display:flex;
+  gap:10px;
+  color:#cbd5f5;
+  padding:12px;
+  margin-bottom:10px;
+  text-decoration:none;
+  border-radius:8px;
+  transition:0.25s;
+}
+
+.sidebar a:hover{
+  background:#1e293b;
+  color:white;
+}
+
+.sidebar a.active{
+  background:linear-gradient(135deg,#3b82f6,#2563eb);
+  color:white;
+}
+
+/* LAYOUT */
+.container{
+  display:flex;
+}
+
+.main{
+  flex:1;
+  padding:25px;
+}
+
+/* WELCOME */
+.welcome h2{ margin-bottom:5px; }
+
+.welcome p{
+  color:#64748b;
+  margin-top:0;
+}
+
+/* STATS */
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:15px;
+  margin-top:15px;
+}
+
+.stat-card{
+  padding:15px;
+  border-radius:10px;
+  background:white;
+  box-shadow:0 6px 15px rgba(0,0,0,0.08);
+}
+
+/* INFO BOX */
+.info-box{
+  margin-top:20px;
+  padding:20px;
+  background:white;
+  border-radius:12px;
+  box-shadow:0 6px 15px rgba(0,0,0,0.08);
+  color:#334155;
+  line-height:1.7;
+}
+
+/* CLUB GRID */
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(170px, 1fr));
+  gap:20px;
+  margin-top:25px;
+}
+
+/* CARD */
+.card{
+  border-radius:12px;
+  overflow:hidden;
+  background:white;
+  box-shadow:0 6px 14px rgba(0,0,0,0.08);
+  transition:0.25s;
+  text-align:center;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+/* IMAGE */
+.card img{
+  width:100%;
+  height:120px;
+  object-fit:cover;
+}
+
+/* TITLE */
+.card h3{
+  margin:10px 0 10px;
+  font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="app"></div>
+
+<script>
+
+const user = JSON.parse(sessionStorage.getItem("user"));
+
+if(!user){
+  window.location.href = "login.html";
+}
+
+const clubs = [
+  {
+    name:"Coding Club",
+    img:"https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=800&q=60"
+  },
+  {
+    name:"Tech Club",
+    img:"https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=60"
+  },
+  {
+    name:"Music Club",
+    img:"https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=800&q=60"
+  },
+  {
+    name:"Drama Club",
+    img:"https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=800&q=60"
+  },
+  {
+    name:"Sports Club",
+    img:"https://images.unsplash.com/photo-1521412644187-c49fa049e84d?auto=format&fit=crop&w=800&q=60"
+  },
+  {
+    name:"Literary Club",
+    img:"https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=60"
+  },
+  {
+    name:"Photography Club",
+    img:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=60"
+  },
+
+  /* ✅ NEW DANCE CLUB */
+  {
+    name:"Dance Club",
+    img:"https://images.unsplash.com/photo-1504609813442-a8924e83f76e?auto=format&fit=crop&w=800&q=60"
+  }
+];
+
+document.getElementById("app").innerHTML = `
+
+<div class="header">
+  <div>🎓 College Club Portal</div>
+  <button onclick="logout()" 
+    style="background:#ef4444;border:none;color:white;padding:7px 12px;border-radius:6px;cursor:pointer;">
+    Logout
+  </button>
+</div>
+
+<div class="container">
+
+  <div class="sidebar">
+    <a href="dashboard.html" class="active"><i class="fa fa-home"></i> Dashboard</a>
+    <a href="clubs.html"><i class="fa fa-users"></i> Clubs</a>
+    <a href="members.html"><i class="fa fa-user"></i> Members</a>
+    <a href="events.html"><i class="fa fa-calendar"></i> Events</a>
+    <a href="registered.html"><i class="fa fa-list"></i> My Registrations</a>
+    <a href="announcements.html"><i class="fa fa-bullhorn"></i> Announcements</a>
+  </div>
+
+  <div class="main">
+
+    <div class="welcome">
+      <h2>Welcome 👋</h2>
+      <p>Explore clubs, events and activities from your college portal</p>
+
+      <div class="stats-grid">
+        <div class="stat-card"><h3>8+</h3><p>Active Clubs</p></div>
+        <div class="stat-card"><h3>10+</h3><p>Upcoming Events</p></div>
+        <div class="stat-card"><h3>New</h3><p>Announcements</p></div>
+        <div class="stat-card"><h3>24/7</h3><p>Portal Access</p></div>
+      </div>
+    </div>
+
+    <div class="info-box">
+      College clubs are essential for overall student development. They help improve communication skills, leadership, teamwork, creativity, and confidence.
+    </div>
+
+    <div class="card-grid">
+      ${clubs.map(c=>`
+        <div class="card">
+          <img src="${c.img}" alt="${c.name}">
+          <h3>${c.name}</h3>
+        </div>
+      `).join("")}
+    </div>
+
+  </div>
+</div>
+`;
+
+function logout(){
+  sessionStorage.removeItem("user");
+  window.location.href = "login.html";
+}
+
+</script>
+
+</body>
+</html>

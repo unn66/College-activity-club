@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Announcements – College Club Portal</title>
+
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<style>
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  font-family:'Segoe UI', sans-serif;
+  background:#f1f5f9;
+}
+
+/* HEADER */
+.header{
+  background:#0f172a;
+  color:white;
+  padding:15px 25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+/* LAYOUT */
+.container{
+  display:flex;
+}
+
+/* SIDEBAR */
+.sidebar{
+  width:240px;
+  background:#0f172a;
+  min-height:100vh;
+  padding:20px 15px;
+}
+
+.sidebar a{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#cbd5f5;
+  padding:12px;
+  margin-bottom:10px;
+  text-decoration:none;
+  border-radius:8px;
+}
+
+.sidebar a:hover{
+  background:#1e293b;
+  color:white;
+}
+
+.sidebar a.active{
+  background:#3b82f6;
+  color:white;
+}
+
+/* MAIN */
+.main{
+  flex:1;
+  padding:30px;
+}
+
+/* TIMELINE EVENTS */
+.timeline{
+  margin:20px 0 40px 0;
+  padding-left:10px;
+  border-left:3px solid #cbd5f5;
+}
+
+.timeline-item{
+  position:relative;
+  margin-bottom:18px;
+  padding-left:18px;
+}
+
+.timeline-dot{
+  width:10px;
+  height:10px;
+  background:#3b82f6;
+  border-radius:50%;
+  position:absolute;
+  left:-7px;
+  top:6px;
+}
+
+.timeline-box{
+  background:white;
+  padding:12px 14px;
+  border-radius:10px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.06);
+}
+
+.timeline-title{
+  font-weight:600;
+  color:#0f172a;
+}
+
+.timeline-sub{
+  font-size:13px;
+  color:#475569;
+}
+
+.timeline-date{
+  display:inline-block;
+  margin-top:6px;
+  font-size:12px;
+  color:white;
+  padding:3px 8px;
+  border-radius:20px;
+}
+
+/* ANNOUNCEMENTS */
+.ann-row{
+  display:flex;
+  gap:15px;
+  align-items:flex-start;
+  background:#ffffff;
+  margin:15px 0;
+  padding:15px;
+  border-radius:12px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.06);
+}
+
+.ann-icon{
+  min-width:45px;
+  height:45px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+}
+
+.ann-content{
+  flex:1;
+}
+
+.ann-content strong{
+  display:block;
+  font-size:16px;
+  margin-top:5px;
+}
+
+.ann-content p{
+  margin-top:5px;
+  color:#475569;
+}
+</style>
+</head>
+
+<body>
+
+<div id="app"></div>
+
+<script>
+  function logout(){
+    localStorage.removeItem("user");
+    window.location.href = "login.html";
+  }
+const user = JSON.parse(localStorage.getItem("user")) || {username:"Admin"};
+
+/* ANNOUNCEMENTS */
+const DB = {
+  getAnnouncements(){
+    return JSON.parse(localStorage.getItem("anns")) || [];
+  }
+};
+
+/* NEW UPCOMING EVENTS (DIFFERENT FROM EVENTS PAGE) */
+const upcomingEvents = [
+  {title:"AI & Robotics Bootcamp", club:"Coding Club", date:"03 May 2026", color:"#6366f1"},
+  {title:"Startup Pitch Day", club:"Tech Club", date:"06 May 2026", color:"#3b82f6"},
+  {title:"Open Mic Night", club:"Music Club", date:"08 May 2026", color:"#22c55e"},
+  {title:"Street Dance Workshop", club:"Dance Club", date:"10 May 2026", color:"#f59e0b"},
+  {title:"Improv Theatre Challenge", club:"Drama Club", date:"12 May 2026", color:"#ef4444"},
+  {title:"Sports League Finals", club:"Sports Club", date:"15 May 2026", color:"#0ea5e9"},
+  {title:"Poetry Slam Contest", club:"Literary Club", date:"18 May 2026", color:"#a855f7"},
+  {title:"Campus Photo Walk", club:"Photography Club", date:"20 May 2026", color:"#14b8a6"}
+];
+
+render();
+
+function render(){
+
+  const anns = DB.getAnnouncements().slice().reverse();
+
+  document.getElementById("app").innerHTML = `
+
+  <div class="header">
+  <div>🎓 Club Portal</div>
+  <button onclick="logout()" style="
+    background:#ef4444;
+    border:none;
+    padding:8px 14px;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+  ">
+    Logout
+  </button>
+  
+</div>
+
+
+  <div class="container">
+
+    <div class="sidebar">
+      <a href="dashboard.html"><i class="fa fa-home"></i> Dashboard</a>
+      <a href="clubs.html"><i class="fa fa-users"></i> Clubs</a>
+      <a href="events.html"><i class="fa fa-calendar"></i> Events</a>
+        <a href="registered.html"><i class="fa fa-list"></i> My Registrations</a>
+      <a href="members.html"><i class="fa fa-user"></i> Members</a>
+      <a href="announcements.html" class="active"><i class="fa fa-bullhorn"></i> Announcements</a>
+    </div>
+
+    <div class="main">
+
+      <h2>📅 Upcoming Highlights</h2>
+
+      <div class="timeline">
+        ${upcomingEvents.map(e=>`
+          <div class="timeline-item">
+            <div class="timeline-dot" style="background:${e.color}"></div>
+            <div class="timeline-box">
+              <div class="timeline-title">${e.title}</div>
+              <div class="timeline-sub">${e.club}</div>
+              <span class="timeline-date" style="background:${e.color}">
+                📅 ${e.date}
+              </span>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+
+      <h2>📢 Announcements</h2>
+
+      ${anns.length === 0 ? `<p>No announcements yet</p>` : anns.map(a=>`
+        <div class="ann-row">
+          <div class="ann-icon" style="background:#3b82f6">
+            <i class="fa fa-bullhorn"></i>
+          </div>
+
+          <div class="ann-content">
+            <strong>${a.title}</strong>
+            <p>${a.content}</p>
+          </div>
+        </div>
+      `).join("")}
+
+    </div>
+
+  </div>
+
+  `;
+}
+
+</script>
+
+</body>
+</html>
